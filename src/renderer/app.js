@@ -526,5 +526,47 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+/* ---------------- Aggiornamenti automatici ---------------- */
+
+function setUpdateStatus(text) {
+  const el = document.getElementById('updateStatus');
+  if (el) el.textContent = text;
+}
+
+if (window.omnichat && window.omnichat.onUpdateStatus) {
+  window.omnichat.onUpdateStatus(({ status, detail }) => {
+    if (status === 'checking') setUpdateStatus('Controllo aggiornamenti in corso…');
+    else if (status === 'available') setUpdateStatus('Nuova versione ' + detail + ' trovata: la scarico in background.');
+    else if (status === 'downloading') setUpdateStatus('Download aggiornamento: ' + detail + '%');
+    else if (status === 'downloaded') setUpdateStatus('Versione ' + detail + ' scaricata: riavvia per installarla.');
+    else if (status === 'current') setUpdateStatus('Sei già alla versione più recente (' + detail + ').');
+    else if (status === 'error') setUpdateStatus('Controllo aggiornamenti non riuscito. Riprova più tardi.');
+  });
+}
+
+document.getElementById('checkUpdatesButton').addEventListener('click', async (event) => {
+  const button = event.currentTarget;
+  if (!window.omnichat || !window.omnichat.checkUpdates) {
+    setUpdateStatus('Aggiornamenti disponibili solo nella versione installata.');
+    return;
+  }
+  button.disabled = true;
+  setUpdateStatus('Controllo aggiornamenti in corso…');
+  try {
+    const result = await window.omnichat.checkUpdates();
+    if (result.status === 'dev') {
+      setUpdateStatus('Versione di sviluppo ' + result.version + ': aggiornamenti attivi solo nell\'app installata.');
+    } else if (result.status === 'error') {
+      setUpdateStatus('Controllo aggiornamenti non riuscito. Riprova più tardi.');
+    } else if (result.latest && result.latest !== result.version) {
+      setUpdateStatus('Nuova versione ' + result.latest + ' trovata: la scarico in background.');
+    } else {
+      setUpdateStatus('Sei già alla versione più recente (' + result.version + ').');
+    }
+  } finally {
+    button.disabled = false;
+  }
+});
+
 if (window.omnichat) window.omnichat.setCloseToTray(state.closeToTray);
 renderAll();

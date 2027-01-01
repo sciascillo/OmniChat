@@ -375,3 +375,25 @@ h2 { margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercas
 
 .toggle { display: flex; align-items: center; gap: 10px; margin: 18px 0; cursor: pointer; }
 .toggle input { width: 17px; height: 17px; accent-color: var(--whatsapp); }
+
+.update-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 18px 0;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.update-status { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 5px 0 0; }
+.secondary-button {
+  flex: 0 0 auto;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+.secondary-button:hover { border-color: var(--whatsapp); color: var(--whatsapp); }
+.secondary-button:disabled { opacity: .55; cursor: default; }
