@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>OmniChat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 512 512" aria-hidden="true">
+        <rect width="512" height="512" rx="112" fill="#232629"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M196 118a104 104 0 1 0 56 190l72 18-21-66a104 104 0 0 0-107-142z" stroke="#2481cc" stroke-width="40" transform="translate(-34,16)"/>
+          <path d="M196 118a104 104 0 1 0 56 190l72 18-21-66a104 104 0 0 0-107-142z" stroke="#25d366" stroke-width="40" transform="translate(546,64) scale(-1,1)"/>
+        </g>
+      </svg>
+      <span class="brand-name">Omni<strong>Chat</strong></span>
+    </div>
+
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Cerca account…  (Ctrl+K)" autocomplete="off">
+    </label>
+
+    <div class="layout-switch" role="group" aria-label="Layout pannelli">
+      <button data-layout="1" title="Un pannello">▢</button>
+      <button data-layout="2" title="Due pannelli">▥</button>
+      <button data-layout="4" title="Quattro pannelli">▦</button>
+    </div>
+
+    <div id="totalUnread" class="total-unread" hidden>● 0 non letti</div>
+
+    <div class="topbar-actions">
+      <button id="trayButton" title="Minimizza nella tray">▾</button>
+      <button id="settingsButton" title="Impostazioni">⚙</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside id="sidebar" class="sidebar">
+      <section class="group group-telegram">
+        <div class="group-head">
+          <span class="group-bar"></span>
+          <h2>Telegram</h2>
+          <button class="group-add" data-add="telegram" title="Aggiungi Telegram">+</button>
+        </div>
+        <ul id="telegramAccounts" class="accounts"></ul>
+        <button class="add-account add-telegram" data-add="telegram">+ Aggiungi Telegram</button>
+      </section>
+
+      <section class="group group-whatsapp">
+        <div class="group-head">
+          <span class="group-bar"></span>
+          <h2>WhatsApp</h2>
+          <button class="group-add" data-add="whatsapp" title="Aggiungi WhatsApp">+</button>
+        </div>
+        <ul id="whatsappAccounts" class="accounts"></ul>
+        <button class="add-account add-whatsapp" data-add="whatsapp">+ Aggiungi WhatsApp</button>
+      </section>
+
+      <div class="sidebar-foot">
+        <span id="sidebarStatus" class="sidebar-status">Nessun account</span>
+        <button id="collapseButton" title="Collassa la sidebar">‹</button>
+      </div>
+    </aside>
+
+    <main id="panels" class="panels layout-2"></main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" title="Chiudi">×</button>
+      <h2 id="modalTitle">Aggiungi nuovo account</h2>
+      <p class="modal-sub">Collega un account Telegram o WhatsApp in un profilo isolato. Il login avviene nella pagina ufficiale del servizio, dentro il suo pannello.</p>
+
+      <div class="service-cards">
+        <button class="service-card service-telegram" data-service="telegram">
+          <span class="service-icon">✈</span>
+          <strong>Telegram Web</strong>
+          <small>Account personale, lavoro o canali</small>
+        </button>
+        <button class="service-card service-whatsapp" data-service="whatsapp">
+          <span class="service-icon">☎</span>
+          <strong>WhatsApp Web</strong>
+          <small>Account personale o secondario</small>
+        </button>
+      </div>
+
+      <label class="field">
+        <span>Nome account (es. Personale, Lavoro)</span>
+        <input id="accountName" type="text" maxlength="40" placeholder="Personale">
+      </label>
+
+      <div class="field">
+        <span>Colore</span>
+        <div id="colorRow" class="color-row"></div>
+      </div>
+
+      <button id="modalConfirm" class="modal-confirm">Aggiungi e continua</button>
+      <p class="modal-note">Ogni account opera in una sessione sicura e isolata, salvata solo su questo PC.</p>
+    </div>
+  </div>
+
+  <div id="settingsBackdrop" class="modal-backdrop" hidden>
+    <div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button id="settingsClose" class="modal-close" title="Chiudi">×</button>
+      <h2 id="settingsTitle">Impostazioni</h2>
+      <label class="toggle">
+        <input id="closeToTrayToggle" type="checkbox">
+        <span>Chiudi nella tray invece di uscire</span>
+      </label>
+      <p class="modal-note">Le sessioni degli account restano sul tuo PC, in profili separati. OmniChat non raccoglie credenziali: i login avvengono nelle pagine ufficiali di Telegram Web e WhatsApp Web.</p>
+      <p class="modal-note">Prototipo 0.1.0 — progetto non ufficiale, non affiliato a Telegram o Meta.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
