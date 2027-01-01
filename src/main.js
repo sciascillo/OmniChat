@@ -1,4 +1,5 @@
-const { app, BrowserWindow, Tray, Menu, ipcMain, session, shell, nativeImage } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, session, shell, nativeImage, dialog } = require('electron');
+const { autoUpdater } = require('electron-updater');
 const path = require('path');
 
 let mainWindow = null;
@@ -96,6 +97,7 @@ app.whenReady().then(() => {
 
   createWindow();
   createTray();
+  setupAutoUpdate();
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
@@ -137,3 +139,71 @@ ipcMain.handle('omnichat:clear-partition', async (_event, partition) => {
   await ses.clearCache();
   return true;
 });
+
+/* ---------------- Auto-aggiornamento via GitHub Releases ----------------
+   L'app installata controlla le release di sciascillo/OmniChat all'avvio,
+   scarica in background la nuova versione e propone il riavvio per
+   installarla. In sviluppo (non pacchettizzata) il controllo è disattivato. */
+
+function sendUpdateStatus(status, detail) {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('omnichat:update-status', { status, detail: detail || '' });
+  }
+}
+
+function setupAutoUpdate() {
+  if (!app.isPackaged) return;
+
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+
+  autoUpdater.on('checking-for-update', () => sendUpdateStatus('checking'));
+  autoUpdater.on('update-available', (info) =>
+    sendUpdateStatus('available', info && info.version ? info.version : ''));
+  autoUpdater.on('update-not-available', () => sendUpdateStatus('current', app.getVersion()));
+  autoUpdater.on('download-progress', (progress) =>
+    sendUpdateStatus('downloading', String(Math.round(progress.percent || 0))));
+  autoUpdater.on('error', (error) =>
+    sendUpdateStatus('error', error && error.message ? error.message : 'Errore sconosciuto'));
+
+  autoUpdater.on('update-downloaded', async (info) => {
+    sendUpdateStatus('downloaded', info && info.version ? info.version : '');
+    const version = info && info.version ? ' ' + info.version : '';
+    const choice = await dialog.showMessageBox(mainWindow, {
+      type: 'info',
+      title: 'Aggiornamento OmniChat pronto',
+      message: 'La nuova versione' + version + ' è stata scaricata.',
+      detail: 'Riavvia OmniChat per installarla. Le sessioni dei tuoi account restano collegate.',
+      buttons: ['Riavvia e aggiorna', 'Più tardi'],
+      defaultId: 0,
+      cancelId: 1
+    });
+    if (choice.response === 0) {
+      app.isQuitting = true;
+      autoUpdater.quitAndInstall();
+    }
+  });
+
+  // Primo controllo poco dopo l'avvio, senza bloccare l'apertura.
+  setTimeout(() => {
+    autoUpdater.checkForUpdates().catch(() => {});
+  }, 4000);
+}
+
+ipcMain.handle('omnichat:check-updates', async () => {
+  if (!app.isPackaged) {
+    return { status: 'dev', version: app.getVersion() };
+  }
+  try {
+    const result = await autoUpdater.checkForUpdates();
+    return {
+      status: 'checked',
+      version: app.getVersion(),
+      latest: result && result.updateInfo ? result.updateInfo.version : ''
+    };
+  } catch (error) {
+    return { status: 'error', version: app.getVersion(), detail: error.message };
+  }
+});
+
+ipcMain.handle('omnichat:app-version', () => app.getVersion());
