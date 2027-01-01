@@ -4,4 +4,3 @@ dist/
 .DS_Store
 build/icon.png
 docs/concepts/*.png
-docs/*.png

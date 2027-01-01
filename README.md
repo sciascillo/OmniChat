@@ -9,11 +9,13 @@ Business API: dentro l'app vivono i client web ufficiali (Telegram Web e
 WhatsApp Web), ognuno nel suo profilo isolato e persistente, così le sessioni
 restano collegate senza scollegarsi a vicenda.
 
+![Schermata reale di OmniChat](docs/prototype-screenshot.png)
+
 > Progetto non ufficiale, non affiliato a Telegram o a Meta. Le chat restano
 > quelle dei due servizi: OmniChat le affianca e le organizza, non le mescola
 > in un'inbox unica.
 
-## Funzioni del prototipo (0.1.0)
+## Funzioni del prototipo (0.1.1)
 
 - Sidebar con account raggruppati per servizio (Telegram / WhatsApp), nome e
   colore personalizzabili, badge dei messaggi non letti quando il servizio li
@@ -26,6 +28,10 @@ restano collegate senza scollegarsi a vicenda.
   OmniChat non raccoglie né memorizza credenziali.
 - Account sospendibili per liberare risorse, sidebar collassabile, ricerca
   account (Ctrl+K), totale non letti, icona nella tray.
+- **Auto-aggiornamento**: l'app installata controlla le
+  [release GitHub](https://github.com/sciascillo/OmniChat/releases) all'avvio,
+  scarica la nuova versione in background e propone il riavvio per
+  installarla. Controllo manuale dalle impostazioni.
 
 ## Sviluppo
 
@@ -39,7 +45,9 @@ npm run dist     # installer Windows (NSIS) in dist/
 ```
 
 L'installer Windows viene costruito anche dalla GitHub Action
-`.github/workflows/build-windows.yml` (avvio manuale o tag `v*`).
+`.github/workflows/build-windows.yml`: avvio manuale per un installer di prova
+(artifact), tag `v*` per pubblicare la release che alimenta
+l'auto-aggiornamento delle copie installate.
 
 ## Privacy
 
