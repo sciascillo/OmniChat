@@ -6,6 +6,9 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -19,14 +22,18 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Generate app icon from SVG
-        shell: bash
-        run: |
-          pip install cairosvg
-          python -c "import cairosvg; cairosvg.svg2png(url='build/icon.svg', write_to='build/icon.png', output_width=512, output_height=512)"
-
-      - name: Build installer
+      # Avvio manuale: solo installer come artifact, nessuna pubblicazione.
+      - name: Build installer (artifact)
+        if: github.ref_type != 'tag'
         run: npm run dist
+
+      # Tag v*: build + pubblicazione della GitHub Release che alimenta
+      # l'auto-aggiornamento delle copie installate (electron-updater).
+      - name: Build and publish release (auto-update)
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run release
 
       - name: Upload installer
         uses: actions/upload-artifact@v4
