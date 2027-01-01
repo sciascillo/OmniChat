@@ -15,7 +15,7 @@ restano collegate senza scollegarsi a vicenda.
 > quelle dei due servizi: OmniChat le affianca e le organizza, non le mescola
 > in un'inbox unica.
 
-## Funzioni del prototipo (0.1.1)
+## Funzioni del prototipo (0.1.2)
 
 - Sidebar con account raggruppati per servizio (Telegram / WhatsApp), nome e
   colore personalizzabili, badge dei messaggi non letti quando il servizio li

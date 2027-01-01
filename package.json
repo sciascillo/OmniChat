@@ -20,7 +20,8 @@
       {
         "provider": "github",
         "owner": "sciascillo",
-        "repo": "OmniChat"
+        "repo": "OmniChat",
+        "releaseType": "release"
       }
     ]
   },
@@ -38,7 +39,7 @@
     "start": "electron .",
     "release": "electron-builder --win --publish always"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "dependencies": {
     "electron-updater": "^6.3.9"
   }
