@@ -59,3 +59,20 @@ credenziale, nessun tracciamento.
 
 Prototipo in costruzione. Direzione visiva e specifiche in
 [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md).
+
+## Code signing policy
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+OmniChat è software open source con licenza [MIT](LICENSE). Gli installer
+Windows delle release ufficiali sono costruiti automaticamente da GitHub
+Actions dal codice di questa repository e firmati tramite SignPath
+Foundation dopo approvazione manuale del manutentore.
+
+- Autore, revisore e approvatore delle release: **sciascillo**
+- Repository e build: https://github.com/sciascillo/OmniChat
+- Dettagli e procedura: [`docs/SIGNING.md`](docs/SIGNING.md)
+
+## Licenza
+
+MIT — vedi [`LICENSE`](LICENSE).
